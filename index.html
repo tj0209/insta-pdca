@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SNS QUEST｜投稿攻略ステータス</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>.advice-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.advice-grid article{background:#f8f6ff;border:1px solid var(--border);border-radius:15px;padding:15px}.advice-grid article.wide{grid-column:1/-1}.advice-grid small{color:var(--primary);font-size:10px;font-weight:900;letter-spacing:.05em}.advice-grid p{font-size:13px;line-height:1.7;margin:8px 0 0}.check-list{font-size:13px;line-height:1.8;margin-top:8px}.final-hypothesis{margin-top:18px;padding:16px;border-radius:16px;background:#eefaff}.final-hypothesis textarea{min-height:120px}.analyze-button{margin-top:28px;margin-bottom:8px}@media(max-width:600px){.advice-grid{grid-template-columns:1fr}.advice-grid article.wide{grid-column:auto}}</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">SQ</span><div><strong>SNS QUEST</strong><small>クリエイター育成ダッシュボード</small></div></div>
+      <div class="xp"><span>PDCA EXPERIENCE</span><strong id="xpValue">0 XP</strong><div><i id="xpBar"></i></div><small>学習プロセスの経験値（成績には影響しません）</small></div>
+    </header>
+
+    <main>
+      <section class="hero-grid">
+        <article class="card player-card">
+          <div class="eyebrow">PLAYER PROFILE｜プレイヤー情報</div>
+          <div class="player-row"><div class="avatar" id="avatar">P</div><div><h1 id="playerTitle">プレイヤー</h1><p id="playerSub">学校・アカウントを入力してください</p></div></div>
+          <div class="form-grid compact">
+            <label>学校名<select id="school"><option value="">学校を選択</option><option>穴吹デザインカレッジ</option><option>穴吹ビジネス専門学校</option><option>穴吹デザイン専門学校</option><option>中央情報大学校</option></select></label>
+            <label>名前<input id="name" placeholder="例：山田 花子"></label>
+            <label>Instagram<input id="account" placeholder="@account"></label>
+          </div>
+          <div class="mini-ranks"><span>QUEST RESULT｜投稿結果 <b id="profileResultRank">—</b></span></div>
+        </article>
+
+        <article class="card quest-card">
+          <div class="eyebrow">MAIN QUEST｜今回の投稿目的</div>
+          <label>投稿目的<select id="purpose"></select></label>
+          <div class="form-grid compact">
+            <label>伸ばしたい指標<select id="focusMetric"></select></label>
+            <label>自分が感じる難易度<select id="selfDifficulty"><option>安全に達成できそう</option><option selected>少し頑張れば達成できそう</option><option>かなり挑戦的</option><option>達成できるか分からない</option></select></label>
+          </div>
+          <label>目標数値を設定した理由<textarea id="reason" placeholder="例：保存したくなる解説投稿を作りたいから"></textarea></label>
+          <div class="form-grid compact">
+            <label>投稿の型<select id="postType"></select></label>
+          </div>
+          <label>現在の冒頭3秒<textarea id="currentOpening" placeholder="例：学校名のロゴとタイトルを表示した"></textarea></label>
+          <label>現在のCTA<input id="currentCta" list="ctaOptions" placeholder="選択または自由入力"><datalist id="ctaOptions"></datalist></label>
+        </article>
+      </section>
+
+      <section class="card status-input">
+        <div class="section-head"><div><div class="eyebrow">MISSION TARGET｜自分の目標</div><h2>今回の目標を入力</h2><p>初投稿で目指したい数値を入力してください。空欄の指標があっても分析できます。</p></div></div>
+        <div class="metrics-table" id="metricsInput"></div>
+      </section>
+
+      <section class="card result-input">
+        <div class="section-head"><div><div class="eyebrow">RESULT DATA｜投稿後の実績入力</div><h2>リザルトを入力</h2><p>Instagramインサイトの実績を入力して、自分で設定した目標と比べます。</p></div></div>
+        <div class="metrics-table" id="actualInput"></div>
+        <button class="primary analyze-button" id="analyzeResult">投稿結果を分析 <small>RESULT ANALYSIS</small></button>
+      </section>
+
+      <section id="questResult" class="hidden result-section"></section>
+
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
